@@ -4,13 +4,19 @@
 @push('styles')
     <style>
         /* ═══════════════════════════════════════════════════
-                                           HOME PAGE STYLES
-                                        ═══════════════════════════════════════════════════ */
+               HOME PAGE STYLES (enhanced)
+            ═══════════════════════════════════════════════════ */
 
         /* ── Shared section rhythm ── */
         section {
             padding: clamp(60px, 8vw, 120px) clamp(16px, 5vw, 80px);
             position: relative;
+            scroll-margin-top: 70px;
+        }
+
+        :focus-visible {
+            outline: 3px solid var(--clr-gold);
+            outline-offset: 3px;
         }
 
         .section-header {
@@ -25,6 +31,7 @@
             color: var(--clr-dark);
             margin: 0 0 14px;
             line-height: 1.15;
+            letter-spacing: -.01em;
         }
 
         .section-tag {
@@ -104,46 +111,44 @@
             box-shadow: 0 12px 36px rgba(11, 61, 110, 0.5);
         }
 
-        /* ══════════════════════════════════════════════
-                                           HERO
-                                        ══════════════════════════════════════════════ */
+        /* ══════════════ HERO ══════════════ */
         .hero {
             position: relative;
             height: 100svh;
-            min-height: 580px;
+            min-height: 600px;
             display: flex;
             align-items: center;
             justify-content: center;
             overflow: hidden;
             padding: 0;
+            background: #0a1628;
+            /* shown while the video loads */
         }
 
-        .hero-bg-img {
+        .hero-bg-video {
             position: absolute;
-            inset: -10%;
-            width: 120%;
-            height: 120%;
+            inset: 0;
+            width: 100%;
+            height: 100%;
             object-fit: cover;
-            will-change: transform;
-            transition: transform 0.05s linear;
+            z-index: 0;
+            transform: scale(1.04);
         }
 
         .hero-overlay {
             position: absolute;
             inset: 0;
-            background: linear-gradient(170deg,
-                    rgba(10, 22, 40, 0.55) 0%,
-                    rgba(11, 61, 110, 0.4) 40%,
-                    rgba(10, 22, 40, 0.75) 100%);
             z-index: 1;
+            background:
+                radial-gradient(ellipse 70% 55% at 50% 50%, rgba(10, 22, 40, .15) 0%, rgba(10, 22, 40, .55) 100%),
+                linear-gradient(180deg, rgba(10, 22, 40, 0.55) 0%, rgba(11, 61, 110, 0.25) 45%, rgba(10, 22, 40, 0.8) 100%);
         }
 
-        /* Animated gradient shimmer over hero */
         .hero-overlay::after {
             content: '';
             position: absolute;
             inset: 0;
-            background: radial-gradient(ellipse 80% 60% at 50% 120%, rgba(232, 160, 32, 0.12) 0%, transparent 70%);
+            background: radial-gradient(ellipse 80% 60% at 50% 120%, rgba(232, 160, 32, 0.16) 0%, transparent 70%);
             animation: heroGlow 6s ease-in-out infinite alternate;
         }
 
@@ -170,17 +175,30 @@
             z-index: 10;
         }
 
+        .social-sidebar::before,
+        .social-sidebar::after {
+            content: '';
+            width: 1px;
+            height: 60px;
+            margin: 0 auto;
+            background: linear-gradient(180deg, transparent, rgba(255, 255, 255, .4));
+        }
+
+        .social-sidebar::after {
+            background: linear-gradient(0deg, transparent, rgba(255, 255, 255, .4));
+        }
+
         .social-sidebar a {
-            width: 38px;
-            height: 38px;
+            width: 40px;
+            height: 40px;
             background: rgba(255, 255, 255, 0.1);
-            border: 1px solid rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.18);
             backdrop-filter: blur(6px);
-            border-radius: 10px;
+            border-radius: 12px;
             display: flex;
             align-items: center;
             justify-content: center;
-            color: rgba(255, 255, 255, 0.75);
+            color: rgba(255, 255, 255, 0.8);
             font-size: 0.85rem;
             text-decoration: none;
             transition: all 0.3s;
@@ -200,12 +218,12 @@
             text-align: center;
             color: #fff;
             padding: 0 clamp(20px, 5vw, 60px);
-            max-width: 860px;
+            max-width: 900px;
         }
 
         .welcome-to {
             font-family: 'Great Vibes', cursive;
-            font-size: clamp(1.4rem, 3.5vw, 2.2rem);
+            font-size: clamp(1.6rem, 4vw, 2.6rem);
             color: var(--clr-gold);
             margin: 0 0 4px;
             opacity: 0;
@@ -219,12 +237,13 @@
             font-weight: 700;
             letter-spacing: 0.06em;
             margin: 0;
-            line-height: 0.9;
+            line-height: 0.95;
             background: linear-gradient(135deg, #fff 30%, var(--clr-gold) 70%, #fff 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
             background-size: 200% 200%;
+            filter: drop-shadow(0 6px 30px rgba(0, 0, 0, .35));
             animation: heroFadeUp 0.9s 0.4s forwards ease-out, shimmerText 5s 1.5s linear infinite;
             opacity: 0;
             transform: translateY(30px);
@@ -241,11 +260,12 @@
         }
 
         .hero-sub {
-            font-size: clamp(0.95rem, 2.5vw, 1.2rem);
-            color: rgba(255, 255, 255, 0.82);
-            margin: 16px 0 36px;
-            line-height: 1.7;
+            font-size: clamp(0.98rem, 2.5vw, 1.25rem);
+            color: rgba(255, 255, 255, 0.9);
+            margin: 18px 0 38px;
+            line-height: 1.75;
             letter-spacing: 0.03em;
+            text-shadow: 0 2px 14px rgba(0, 0, 0, .35);
             opacity: 0;
             transform: translateY(20px);
             animation: heroFadeUp 0.9s 0.6s forwards ease-out;
@@ -276,7 +296,7 @@
             color: var(--clr-dark);
             font-weight: 700;
             font-size: clamp(0.88rem, 2vw, 1rem);
-            padding: 14px 32px;
+            padding: 15px 34px;
             border-radius: 50px;
             text-decoration: none;
             box-shadow: 0 8px 30px rgba(232, 160, 32, 0.45);
@@ -296,10 +316,10 @@
             color: #fff;
             font-weight: 600;
             font-size: clamp(0.88rem, 2vw, 1rem);
-            padding: 14px 30px;
+            padding: 10px 30px 10px 12px;
             border-radius: 50px;
             text-decoration: none;
-            border: 1px solid rgba(255, 255, 255, 0.25);
+            border: 1px solid rgba(255, 255, 255, 0.28);
             backdrop-filter: blur(8px);
             transition: all 0.3s;
         }
@@ -307,18 +327,20 @@
         .btn-watch-hero:hover {
             background: rgba(255, 255, 255, 0.22);
             transform: translateY(-3px);
-            border-color: rgba(255, 255, 255, 0.4);
+            border-color: rgba(255, 255, 255, 0.45);
         }
 
         .play-circle {
-            width: 36px;
-            height: 36px;
-            background: rgba(255, 255, 255, 0.2);
+            width: 40px;
+            height: 40px;
+            background: #fff;
+            color: var(--clr-sky);
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
             font-size: 0.75rem;
+            padding-left: 2px;
             animation: pulsePing 2.5s ease-in-out infinite;
         }
 
@@ -326,11 +348,11 @@
 
             0%,
             100% {
-                box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.4);
+                box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.45);
             }
 
             50% {
-                box-shadow: 0 0 0 10px rgba(255, 255, 255, 0);
+                box-shadow: 0 0 0 12px rgba(255, 255, 255, 0);
             }
         }
 
@@ -349,10 +371,9 @@
             display: block;
         }
 
-        /* Scroll indicator */
         .hero-scroll-hint {
             position: absolute;
-            bottom: 90px;
+            bottom: 100px;
             left: 50%;
             transform: translateX(-50%);
             z-index: 10;
@@ -360,18 +381,19 @@
             flex-direction: column;
             align-items: center;
             gap: 6px;
-            color: rgba(255, 255, 255, 0.5);
+            color: rgba(255, 255, 255, 0.65);
             font-size: 0.7rem;
             letter-spacing: 0.15em;
             text-transform: uppercase;
             opacity: 0;
+            cursor: pointer;
             animation: heroFadeUp 1s 1.4s forwards ease-out;
         }
 
         .scroll-mouse {
             width: 22px;
             height: 34px;
-            border: 2px solid rgba(255, 255, 255, 0.35);
+            border: 2px solid rgba(255, 255, 255, 0.4);
             border-radius: 11px;
             display: flex;
             justify-content: center;
@@ -381,7 +403,7 @@
         .scroll-wheel {
             width: 3px;
             height: 6px;
-            background: rgba(255, 255, 255, 0.6);
+            background: rgba(255, 255, 255, 0.7);
             border-radius: 2px;
             animation: scrollWheel 2s ease-in-out infinite;
         }
@@ -400,19 +422,19 @@
             }
         }
 
-        /* ══════════════════════════════════════════════
-                                           TRUST BAR
-                                        ══════════════════════════════════════════════ */
+        /* ══════════════ TRUST BAR (floating card) ══════════════ */
         .trust-bar {
             display: flex;
             align-items: center;
             justify-content: center;
             flex-wrap: wrap;
-            gap: 0;
+            max-width: 1180px;
+            margin: -52px auto 0;
             background: #fff;
-            box-shadow: 0 4px 40px rgba(11, 61, 110, 0.08);
-            border-radius: 0;
-            padding: 0 clamp(16px, 5vw, 60px);
+            box-shadow: 0 20px 60px rgba(11, 61, 110, 0.14);
+            border: 1px solid rgba(11, 61, 110, 0.05);
+            border-radius: 22px;
+            padding: 6px 10px;
             position: relative;
             z-index: 10;
         }
@@ -421,22 +443,23 @@
             display: flex;
             align-items: center;
             gap: 14px;
-            padding: 24px 32px;
+            padding: 22px 26px;
             flex: 1;
-            min-width: 180px;
+            min-width: 200px;
+            border-radius: 16px;
             transition: background 0.3s;
         }
 
         .trust-item:hover {
-            background: rgba(26, 111, 196, 0.04);
+            background: rgba(26, 111, 196, 0.05);
         }
 
         .trust-icon {
-            width: 48px;
-            height: 48px;
+            width: 50px;
+            height: 50px;
             flex-shrink: 0;
             background: linear-gradient(135deg, var(--clr-sky), var(--clr-mid));
-            border-radius: 14px;
+            border-radius: 15px;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -470,17 +493,17 @@
 
         .trust-sep {
             width: 1px;
-            height: 48px;
+            height: 44px;
             background: rgba(11, 61, 110, 0.1);
             flex-shrink: 0;
         }
 
-        /* ══════════════════════════════════════════════
-                                           WHY CHOOSE US
-                                        ══════════════════════════════════════════════ */
+        /* ══════════════ WHY CHOOSE US ══════════════ */
         #why-us {
             background: linear-gradient(160deg, #f0f5ff 0%, var(--clr-snow) 100%);
             overflow: hidden;
+            margin-top: -52px;
+            padding-top: clamp(110px, 12vw, 170px);
         }
 
         .why-inner {
@@ -521,7 +544,7 @@
             content: '';
             position: absolute;
             inset: 0;
-            background: linear-gradient(135deg, var(--clr-mid), var(--clr-gold));
+            background: linear-gradient(135deg, var(--clr-mid), var(--clr-sky));
             opacity: 0;
             transition: opacity 0.35s;
         }
@@ -542,10 +565,10 @@
         }
 
         .fc-icon {
-            width: 44px;
-            height: 44px;
+            width: 46px;
+            height: 46px;
             background: linear-gradient(135deg, rgba(11, 61, 110, 0.1), rgba(26, 111, 196, 0.12));
-            border-radius: 12px;
+            border-radius: 13px;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -582,10 +605,9 @@
         }
 
         .feature-card:hover p {
-            color: rgba(255, 255, 255, 0.85);
+            color: rgba(255, 255, 255, 0.88);
         }
 
-        /* Why video */
         .why-video {
             position: relative;
             border-radius: 24px;
@@ -593,12 +615,26 @@
             box-shadow: 0 20px 80px rgba(11, 61, 110, 0.2);
         }
 
+        .why-video::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            pointer-events: none;
+            background: linear-gradient(180deg, transparent 50%, rgba(10, 22, 40, .35));
+        }
+
         .why-video img,
         .why-video .vid-placeholder {
             width: 100%;
-            height: 380px;
+            height: 400px;
             object-fit: cover;
             display: block;
+            transition: transform .8s ease;
+        }
+
+        .why-video:hover img {
+            transform: scale(1.05);
         }
 
         .vid-play-btn {
@@ -606,16 +642,18 @@
             top: 50%;
             left: 50%;
             transform: translate(-50%, -50%);
-            width: 72px;
-            height: 72px;
-            background: rgba(255, 255, 255, 0.95);
+            width: 76px;
+            height: 76px;
+            background: rgba(255, 255, 255, 0.96);
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
             color: var(--clr-sky);
             font-size: 1.3rem;
+            padding-left: 3px;
             cursor: pointer;
+            z-index: 2;
             box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
             transition: transform 0.3s, box-shadow 0.3s;
         }
@@ -630,7 +668,7 @@
             position: absolute;
             inset: -8px;
             border-radius: 50%;
-            border: 2px solid rgba(255, 255, 255, 0.4);
+            border: 2px solid rgba(255, 255, 255, 0.45);
             animation: pulsePing 2.5s ease-in-out infinite;
         }
 
@@ -639,6 +677,7 @@
             bottom: 0;
             left: 0;
             right: 0;
+            z-index: 2;
             background: linear-gradient(transparent, rgba(10, 22, 40, 0.9));
             color: #fff;
             font-family: var(--ff-display);
@@ -648,9 +687,7 @@
             text-align: center;
         }
 
-        /* ══════════════════════════════════════════════
-                                           DESTINATIONS
-                                        ══════════════════════════════════════════════ */
+        /* ══════════════ DESTINATIONS ══════════════ */
         #destinations {
             background: var(--clr-snow);
         }
@@ -667,7 +704,7 @@
             position: relative;
             border-radius: var(--radius-lg);
             overflow: hidden;
-            height: 320px;
+            height: 340px;
             box-shadow: var(--shadow-card);
             cursor: pointer;
             transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.4s;
@@ -696,17 +733,18 @@
             gap: 10px;
             color: rgba(255, 255, 255, 0.6);
             font-size: 0.85rem;
+            background: linear-gradient(135deg, var(--clr-sky), var(--clr-mid));
         }
 
         .dest-card:hover img {
-            transform: scale(1.08);
+            transform: scale(1.1);
         }
 
         .dest-card::after {
             content: '';
             position: absolute;
             inset: 0;
-            background: linear-gradient(0deg, rgba(10, 22, 40, 0.85) 0%, transparent 60%);
+            background: linear-gradient(0deg, rgba(10, 22, 40, 0.9) 0%, rgba(10, 22, 40, .15) 55%, transparent 100%);
             z-index: 1;
         }
 
@@ -716,8 +754,8 @@
             left: 0;
             right: 0;
             z-index: 2;
-            padding: 20px;
-            transform: translateY(8px);
+            padding: 22px;
+            transform: translateY(10px);
             transition: transform 0.3s;
         }
 
@@ -728,17 +766,52 @@
         .dest-name {
             display: block;
             font-family: var(--ff-display);
-            font-size: 1.25rem;
+            font-size: 1.3rem;
             font-weight: 700;
             color: #fff;
         }
 
         .dest-sub {
-            display: block;
-            font-size: 0.8rem;
-            color: rgba(255, 255, 255, 0.72);
-            margin-top: 4px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            font-size: 0.82rem;
+            color: rgba(255, 255, 255, 0.78);
+            margin-top: 5px;
             line-height: 1.5;
+        }
+
+        .dest-go {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            z-index: 2;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, .18);
+            border: 1px solid rgba(255, 255, 255, .35);
+            backdrop-filter: blur(6px);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: .8rem;
+            opacity: 0;
+            transform: translate(8px, -8px) rotate(-45deg);
+            transition: opacity .3s, transform .3s, background .3s, color .3s;
+        }
+
+        .dest-card:hover .dest-go {
+            opacity: 1;
+            transform: translate(0, 0) rotate(-45deg);
+        }
+
+        .dest-card:hover .dest-go {
+            background: var(--clr-gold);
+            color: var(--clr-dark);
+            border-color: var(--clr-gold);
         }
 
         .dest-overlay-link {
@@ -759,11 +832,9 @@
             color: var(--clr-muted);
         }
 
-        /* ══════════════════════════════════════════════
-                                           TREKS
-                                        ══════════════════════════════════════════════ */
+        /* ══════════════ TREKS ══════════════ */
         #treks {
-            background: #374151;
+            background: linear-gradient(180deg, #2f3947 0%, #374151 100%);
             color: #fff;
         }
 
@@ -772,7 +843,7 @@
         }
 
         #treks .section-header p {
-            color: rgba(255, 255, 255, 0.65);
+            color: rgba(255, 255, 255, 0.68);
         }
 
         #treks .divider-line {
@@ -792,28 +863,36 @@
             border: 1px solid rgba(255, 255, 255, 0.1);
             border-radius: var(--radius-lg);
             overflow: hidden;
-            transition: transform 0.35s, box-shadow 0.35s, background 0.35s;
+            transition: transform 0.35s, box-shadow 0.35s, background 0.35s, border-color .35s;
             backdrop-filter: blur(8px);
+            display: flex;
+            flex-direction: column;
         }
 
         .trek-card:hover {
             transform: translateY(-8px);
             background: rgba(255, 255, 255, 0.1);
             box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
-            border-color: rgba(232, 160, 32, 0.3);
+            border-color: rgba(232, 160, 32, 0.35);
         }
 
-        .trek-card>img,
+        .trek-img-wrap {
+            overflow: hidden;
+            height: 210px;
+            position: relative;
+        }
+
+        .trek-img-wrap img,
         .tk-img-placeholder {
             width: 100%;
-            height: 200px;
+            height: 210px;
             object-fit: cover;
             display: block;
-            transition: transform 0.5s;
+            transition: transform 0.6s;
         }
 
-        .trek-card:hover>img {
-            transform: scale(1.05);
+        .trek-card:hover .trek-img-wrap img {
+            transform: scale(1.08);
         }
 
         .tk-img-placeholder {
@@ -824,11 +903,14 @@
             gap: 10px;
             color: rgba(255, 255, 255, 0.5);
             font-size: 0.85rem;
-            height: 200px;
+            background: rgba(255, 255, 255, .06);
         }
 
         .trek-body {
             padding: 20px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
         }
 
         .trek-body h3 {
@@ -836,12 +918,13 @@
             font-size: 1.2rem;
             font-weight: 700;
             color: #fff;
-            margin: 0 0 10px;
+            margin: 0 0 12px;
+            line-height: 1.3;
         }
 
         .trek-meta {
             display: flex;
-            gap: 14px;
+            gap: 10px;
             margin-bottom: 16px;
             flex-wrap: wrap;
         }
@@ -851,9 +934,9 @@
             align-items: center;
             gap: 6px;
             font-size: 0.8rem;
-            color: rgba(255, 255, 255, 0.6);
+            color: rgba(255, 255, 255, 0.72);
             background: rgba(255, 255, 255, 0.08);
-            padding: 4px 12px;
+            padding: 5px 13px;
             border-radius: 50px;
         }
 
@@ -862,14 +945,41 @@
             font-size: 0.7rem;
         }
 
+        .trek-meta .diff {
+            font-weight: 600;
+            text-transform: capitalize;
+        }
+
+        .trek-meta .diff-easy {
+            background: rgba(46, 204, 113, .16);
+            color: #7ee2a8;
+        }
+
+        .trek-meta .diff-moderate {
+            background: rgba(241, 196, 15, .16);
+            color: #f5d760;
+        }
+
+        .trek-meta .diff-hard,
+        .trek-meta .diff-challenging,
+        .trek-meta .diff-strenuous,
+        .trek-meta .diff-difficult {
+            background: rgba(231, 76, 60, .18);
+            color: #ff9a8f;
+        }
+
+        .trek-meta .diff i {
+            color: inherit;
+        }
+
         .trek-footer {
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 12px;
-            margin-top: 14px;
+            margin-top: auto;
             padding-top: 14px;
-            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
         }
 
         .trek-price {
@@ -898,6 +1008,14 @@
             box-shadow: 0 6px 20px rgba(232, 160, 32, 0.5);
         }
 
+        .trek-footer a i {
+            transition: transform .25s;
+        }
+
+        .trek-footer a:hover i {
+            transform: translateX(3px);
+        }
+
         .trek-btn-wrap {
             text-align: center;
             margin-top: 48px;
@@ -913,9 +1031,7 @@
             box-shadow: 0 12px 36px rgba(232, 160, 32, 0.6);
         }
 
-        /* ══════════════════════════════════════════════
-                                           PACKAGES
-                                        ══════════════════════════════════════════════ */
+        /* ══════════════ PACKAGES ══════════════ */
         .packages-section {
             background: #fff;
             padding: clamp(60px, 8vw, 120px) clamp(16px, 5vw, 80px);
@@ -930,7 +1046,7 @@
             right: -100px;
             width: 500px;
             height: 500px;
-            background: radial-gradient(circle, rgba(26, 111, 196, 0.06) 0%, transparent 70%);
+            background: radial-gradient(circle, rgba(26, 111, 196, 0.07) 0%, transparent 70%);
             border-radius: 50%;
             pointer-events: none;
         }
@@ -941,6 +1057,7 @@
             gap: 28px;
             max-width: 1300px;
             margin: 0 auto;
+            position: relative;
         }
 
         .pkg-card {
@@ -961,7 +1078,7 @@
 
         .pkg-image-wrap {
             position: relative;
-            height: 220px;
+            height: 230px;
             overflow: hidden;
         }
 
@@ -969,12 +1086,12 @@
             width: 100%;
             height: 100%;
             object-fit: cover;
-            transition: transform 0.5s ease;
+            transition: transform 0.6s ease;
             display: block;
         }
 
         .pkg-card:hover .pkg-image {
-            transform: scale(1.07);
+            transform: scale(1.08);
         }
 
         .pk-img-placeholder {
@@ -1010,6 +1127,19 @@
             box-shadow: 0 4px 14px rgba(232, 160, 32, 0.45);
         }
 
+        .discount-badge {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            background: linear-gradient(135deg, #e5483a, #c0392b);
+            color: #fff;
+            font-weight: 700;
+            font-size: 0.74rem;
+            padding: 5px 12px;
+            border-radius: 50px;
+            box-shadow: 0 4px 14px rgba(192, 57, 43, 0.4);
+        }
+
         .pkg-body {
             padding: 22px;
             display: flex;
@@ -1030,7 +1160,7 @@
             font-size: 1.15rem;
             font-weight: 700;
             color: var(--clr-dark);
-            margin: 0 0 6px;
+            margin: 0 0 8px;
             line-height: 1.3;
         }
 
@@ -1067,7 +1197,7 @@
 
         .pkg-price {
             font-family: var(--ff-display);
-            font-size: 1.35rem;
+            font-size: 1.4rem;
             font-weight: 700;
             color: var(--clr-ember);
         }
@@ -1129,9 +1259,7 @@
             color: var(--clr-muted);
         }
 
-        /* ══════════════════════════════════════════════
-                                           TESTIMONIALS
-                                        ══════════════════════════════════════════════ */
+        /* ══════════════ TESTIMONIALS ══════════════ */
         #testimonials {
             background: linear-gradient(160deg, #f0f5ff 0%, var(--clr-snow) 100%);
             overflow: hidden;
@@ -1146,6 +1274,7 @@
         .testi-slider {
             overflow: hidden;
             border-radius: var(--radius-lg);
+            touch-action: pan-y;
         }
 
         .testi-track {
@@ -1161,34 +1290,34 @@
         .testi-card {
             background: #fff;
             border-radius: var(--radius-lg);
-            padding: clamp(24px, 4vw, 44px);
+            padding: clamp(28px, 4vw, 48px);
             text-align: center;
             box-shadow: var(--shadow-card);
             border: 1px solid rgba(11, 61, 110, 0.06);
             position: relative;
+            height: 100%;
         }
 
         .quote-icon {
             font-family: var(--ff-display);
-            font-size: 6rem;
+            font-size: 7rem;
             color: rgba(26, 111, 196, 0.1);
-            line-height: 0.5;
+            line-height: 0.6;
             position: absolute;
-            top: 28px;
+            top: 30px;
             left: 28px;
             font-weight: 900;
             pointer-events: none;
         }
 
         .testi-avatar {
-            width: 72px;
-            height: 72px;
+            width: 80px;
+            height: 80px;
             border-radius: 50%;
             overflow: hidden;
             margin: 0 auto 14px;
             border: 3px solid transparent;
-            background: linear-gradient(#fff, #fff) padding-box,
-                linear-gradient(135deg, var(--clr-mid), var(--clr-gold)) border-box;
+            background: linear-gradient(#fff, #fff) padding-box, linear-gradient(135deg, var(--clr-mid), var(--clr-gold)) border-box;
             box-shadow: 0 6px 24px rgba(26, 111, 196, 0.25);
         }
 
@@ -1221,7 +1350,7 @@
 
         .testi-stars i {
             color: var(--clr-gold);
-            font-size: 0.85rem;
+            font-size: 0.9rem;
         }
 
         .testi-stars i.empty {
@@ -1230,18 +1359,24 @@
 
         .testi-text {
             font-style: italic;
-            font-size: clamp(0.9rem, 2vw, 1.05rem);
+            font-size: clamp(0.92rem, 2vw, 1.08rem);
             color: #475569;
-            line-height: 1.75;
-            max-width: 600px;
+            line-height: 1.8;
+            max-width: 620px;
             margin: 0 auto;
+        }
+
+        .testi-controls {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 18px;
+            margin-top: 28px;
         }
 
         .testi-arrows {
             display: flex;
             gap: 12px;
-            justify-content: center;
-            margin-top: 28px;
         }
 
         .testi-arrow {
@@ -1267,9 +1402,29 @@
             box-shadow: 0 8px 24px rgba(11, 61, 110, 0.35);
         }
 
-        /* ══════════════════════════════════════════════
-                                           CONTACT CTA
-                                        ══════════════════════════════════════════════ */
+        .testi-dots {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .testi-dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 20px;
+            border: none;
+            background: rgba(11, 61, 110, .18);
+            cursor: pointer;
+            padding: 0;
+            transition: width .3s, background .3s;
+        }
+
+        .testi-dot.active {
+            width: 28px;
+            background: var(--clr-gold);
+        }
+
+        /* ══════════════ CONTACT CTA ══════════════ */
         #contact-cta {
             position: relative;
             overflow: hidden;
@@ -1320,7 +1475,7 @@
         }
 
         .contact-left>p {
-            color: rgba(255, 255, 255, 0.7);
+            color: rgba(255, 255, 255, 0.75);
             font-size: 0.95rem;
             line-height: 1.7;
             margin-bottom: 28px;
@@ -1342,12 +1497,12 @@
         }
 
         .ci-icon {
-            width: 42px;
-            height: 42px;
+            width: 44px;
+            height: 44px;
             flex-shrink: 0;
             background: rgba(255, 255, 255, 0.1);
             border: 1px solid rgba(255, 255, 255, 0.15);
-            border-radius: 12px;
+            border-radius: 13px;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -1364,24 +1519,30 @@
         .ci-text {
             display: flex;
             flex-direction: column;
+            min-width: 0;
         }
 
         .ci-label {
             font-size: 0.72rem;
-            color: rgba(255, 255, 255, 0.5);
+            color: rgba(255, 255, 255, 0.55);
             letter-spacing: 0.08em;
             text-transform: uppercase;
         }
 
         .ci-value {
-            font-size: 0.9rem;
-            color: rgba(255, 255, 255, 0.9);
+            font-size: 0.92rem;
+            color: rgba(255, 255, 255, 0.92);
             margin-top: 2px;
+            word-break: break-word;
+            text-decoration: none;
         }
 
-        /* Contact form card */
+        a.ci-value:hover {
+            color: var(--clr-gold);
+        }
+
         .contact-form-card {
-            background: rgba(255, 255, 255, 0.97);
+            background: rgba(255, 255, 255, 0.98);
             backdrop-filter: blur(20px);
             border-radius: 24px;
             padding: clamp(24px, 4vw, 44px);
@@ -1449,11 +1610,11 @@
         .form-group select,
         .form-group textarea {
             width: 100%;
-            padding: 11px 40px 11px 14px;
+            padding: 12px 40px 12px 14px;
             border: 1.5px solid rgba(11, 61, 110, 0.12);
             border-radius: 12px;
             font-family: var(--ff-body);
-            font-size: 0.88rem;
+            font-size: 0.9rem;
             color: var(--clr-dark);
             background: #f8f9fc;
             outline: none;
@@ -1468,21 +1629,28 @@
             box-shadow: 0 0 0 4px rgba(26, 111, 196, 0.1);
         }
 
-        .form-group input.error {
+        .form-group input.error,
+        .form-group textarea.error {
             border-color: var(--clr-ember);
             box-shadow: 0 0 0 4px rgba(192, 57, 43, 0.08);
         }
 
         .form-group textarea {
             padding: 12px 14px;
-            height: 110px;
+            height: 120px;
             resize: vertical;
         }
 
         .form-group select {
-            padding: 11px 14px;
+            padding: 12px 40px 12px 14px;
             appearance: none;
+            -webkit-appearance: none;
             cursor: pointer;
+            background: #f8f9fc url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2.6' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 15px center;
+        }
+
+        .form-group select:focus {
+            background-color: #fff;
         }
 
         .error-msg {
@@ -1495,6 +1663,23 @@
             display: block;
         }
 
+        .form-alert {
+            display: none;
+            align-items: flex-start;
+            gap: 10px;
+            background: #fdecea;
+            border: 1px solid #f5c2bd;
+            color: #a93226;
+            font-size: .84rem;
+            padding: 12px 14px;
+            border-radius: 12px;
+            margin-bottom: 14px;
+        }
+
+        .form-alert.show {
+            display: flex;
+        }
+
         .btn-form-submit {
             width: 100%;
             background: linear-gradient(135deg, var(--clr-sky), var(--clr-mid));
@@ -1503,7 +1688,7 @@
             font-family: var(--ff-body);
             font-weight: 700;
             font-size: 0.95rem;
-            padding: 14px 24px;
+            padding: 15px 24px;
             border-radius: 12px;
             cursor: pointer;
             display: flex;
@@ -1571,16 +1756,14 @@
             font-size: 0.9rem;
         }
 
-        /* ══════════════════════════════════════════════
-                                           RESPONSIVE
-                                        ══════════════════════════════════════════════ */
+        /* ══════════════ RESPONSIVE ══════════════ */
         @media (max-width: 1024px) {
             .why-inner {
                 grid-template-columns: 1fr;
             }
 
             .why-video {
-                max-width: 560px;
+                max-width: 600px;
             }
 
             .contact-inner {
@@ -1590,24 +1773,29 @@
             .contact-left h2 {
                 font-size: 2.2rem;
             }
-        }
-
-        @media (max-width: 768px) {
-            .trust-bar {
-                padding: 0 16px;
-            }
-
-            .trust-item {
-                padding: 18px 20px;
-                min-width: 140px;
-            }
 
             .trust-sep {
                 display: none;
             }
 
-            .why-features {
-                grid-template-columns: 1fr 1fr;
+            .trust-item {
+                min-width: 45%;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .trust-bar {
+                margin: -40px 16px 0;
+                border-radius: 18px;
+            }
+
+            #why-us {
+                margin-top: -40px;
+                padding-top: 100px;
+            }
+
+            .trust-item {
+                padding: 16px 14px;
             }
 
             .form-row {
@@ -1615,14 +1803,15 @@
                 gap: 0;
             }
 
+            .form-row .form-group {
+                margin-bottom: 16px;
+            }
+
             .social-sidebar {
                 display: none;
             }
 
-            .dest-grid {
-                grid-template-columns: 1fr 1fr;
-            }
-
+            .dest-grid,
             .trek-grid {
                 grid-template-columns: 1fr 1fr;
             }
@@ -1630,39 +1819,22 @@
             .pkg-grid {
                 grid-template-columns: 1fr;
             }
+
+            .hero-scroll-hint {
+                bottom: 84px;
+            }
         }
 
         @media (max-width: 520px) {
-            .dest-grid {
-                grid-template-columns: 1fr;
-            }
 
-            .trek-grid {
-                grid-template-columns: 1fr;
-            }
-
+            .dest-grid,
+            .trek-grid,
             .why-features {
                 grid-template-columns: 1fr;
             }
 
             .trust-item {
-                min-width: 100px;
-                padding: 14px 12px;
-                gap: 10px;
-            }
-
-            .trust-icon {
-                width: 38px;
-                height: 38px;
-                font-size: 0.9rem;
-            }
-
-            .t-title {
-                font-size: 0.85rem;
-            }
-
-            .t-sub {
-                font-size: 0.72rem;
+                min-width: 100%;
             }
 
             .contact-form-card {
@@ -1679,17 +1851,53 @@
                 width: 100%;
                 justify-content: center;
             }
+
+            .hero-scroll-hint {
+                display: none;
+            }
+
+            .why-video img,
+            .why-video .vid-placeholder {
+                height: 300px;
+            }
+
+            .testi-dots {
+                display: none;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            *,
+            *::before,
+            *::after {
+                animation-duration: .001ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: .001ms !important;
+            }
+
+            .welcome-to,
+            .hero-nepal,
+            .hero-sub,
+            .hero-buttons,
+            .hero-scroll-hint {
+                opacity: 1 !important;
+                transform: none !important;
+            }
         }
     </style>
 @endpush
 
 @section('content')
 
-    <!-- ══════════════════════════════════════════════
-                                             HERO
-                                        ══════════════════════════════════════════════ -->
+    <!-- ══════════════ HERO ══════════════ -->
     <section class="hero" id="home">
-        <img id="heroBg" class="hero-bg-img" src="{{ asset('images/landingimg.png') }}" alt="Nepal Himalayan Banner" />
+
+        <video id="heroBg" class="hero-bg-video" autoplay muted loop playsinline preload="metadata">
+            <source src="{{ asset('video/ABC.mp4') }}" type="video/mp4">
+            Your browser does not support HTML5 video.
+        </video>
+
         <div class="hero-overlay"></div>
 
         <div class="social-sidebar">
@@ -1705,10 +1913,12 @@
                 A Land of Majestic Himalayas,<br>
                 Rich Culture &amp; Endless Adventure
             </p>
+
             <div class="hero-buttons">
                 <a href="#destinations" class="btn-explore-hero">
                     <i class="fas fa-mountain"></i> Explore Destinations
                 </a>
+
                 <a href="#" class="btn-watch-hero" id="openVideoBtn">
                     <div class="play-circle"><i class="fas fa-play"></i></div>
                     Watch Video
@@ -1716,7 +1926,7 @@
             </div>
         </div>
 
-        <div class="hero-scroll-hint">
+        <div class="hero-scroll-hint" id="scrollHint" role="button" tabindex="0" aria-label="Scroll down">
             <div class="scroll-mouse">
                 <div class="scroll-wheel"></div>
             </div>
@@ -1732,9 +1942,7 @@
     </section>
 
 
-    <!-- ══════════════════════════════════════════════
-                                             TRUST BAR
-                                        ══════════════════════════════════════════════ -->
+    <!-- ══════════════ TRUST BAR ══════════════ -->
     <div class="trust-bar">
         <div class="trust-item" data-aos="fade-up" data-aos-delay="0">
             <div class="trust-icon"><i class="fas fa-tag"></i></div>
@@ -1770,9 +1978,7 @@
     </div>
 
 
-    <!-- ══════════════════════════════════════════════
-                                             WHY CHOOSE US
-                                        ══════════════════════════════════════════════ -->
+    <!-- ══════════════ WHY CHOOSE US ══════════════ -->
     <section id="why-us">
         <div class="why-inner">
             <div>
@@ -1811,23 +2017,22 @@
             </div>
 
             <div class="why-video" data-aos="fade-left" data-aos-delay="100">
-                <img src="{{ asset('images/annapurnacamp.jpg') }}" alt="Experience Nepal"
+                <img src="{{ asset('images/annapurnacamp.jpg') }}" alt="Experience Nepal" loading="lazy"
                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
                 <div class="vid-placeholder"
                     style="display:none;background:linear-gradient(135deg,#1a3a5c,#1a6fc4);flex-direction:column;align-items:center;justify-content:center;color:white;gap:12px;">
                     <i class="fas fa-mountain" style="font-size:48px;opacity:0.4;"></i>
                     <span style="font-size:13px;opacity:0.6;">Experience Nepal</span>
                 </div>
-                <div class="vid-play-btn" id="openVideoBtn2"><i class="fas fa-play"></i></div>
+                <div class="vid-play-btn" id="openVideoBtn2" role="button" tabindex="0" aria-label="Play video"><i
+                        class="fas fa-play"></i></div>
                 <div class="vid-caption">Experience Nepal Like Never Before</div>
             </div>
         </div>
     </section>
 
 
-    <!-- ══════════════════════════════════════════════
-                                             POPULAR DESTINATIONS
-                                        ══════════════════════════════════════════════ -->
+    <!-- ══════════════ POPULAR DESTINATIONS ══════════════ -->
     <section id="destinations">
         <div class="section-header" data-aos="fade-up">
             <div class="section-tag">Explore</div>
@@ -1842,16 +2047,19 @@
             @forelse($featuredDestinations as $i => $destination)
                 <div class="dest-card" data-aos="fade-up" data-aos-delay="{{ $i * 80 }}">
                     <img src="{{ asset('storage/' . $destination->featured_image) }}" alt="{{ $destination->name }}"
+                        loading="lazy"
                         onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
                     <div class="dest-img-placeholder">
                         <i class="fas fa-mountain" style="font-size:36px;opacity:0.5;"></i>
                         <span>{{ $destination->name }}</span>
                     </div>
+                    <div class="dest-go"><i class="fas fa-arrow-right"></i></div>
                     <div class="dest-info">
                         <span class="dest-name">{{ $destination->name }}</span>
                         <span class="dest-sub">{{ $destination->short_description }}</span>
                     </div>
-                    <a href="{{ route('destinations.show', $destination->slug) }}" class="dest-overlay-link"></a>
+                    <a href="{{ route('destinations.show', $destination->slug) }}" class="dest-overlay-link"
+                        aria-label="View {{ $destination->name }}"></a>
                 </div>
             @empty
                 <div class="no-destination">
@@ -1868,9 +2076,7 @@
     </section>
 
 
-    <!-- ══════════════════════════════════════════════
-                                             TOP TREKKING PLANS
-                                        ══════════════════════════════════════════════ -->
+    <!-- ══════════════ TOP TREKKING PLANS ══════════════ -->
     <section id="treks">
         <div class="section-header" data-aos="fade-up">
             <div class="section-tag"
@@ -1886,17 +2092,21 @@
         <div class="trek-grid">
             @forelse($featuredTreks as $i => $trek)
                 <div class="trek-card" data-aos="fade-up" data-aos-delay="{{ $i * 80 }}">
-                    <img src="{{ asset('storage/' . $trek->featured_image) }}" alt="{{ $trek->name }}" loading="lazy"
-                        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-                    <div class="tk-img-placeholder">
-                        <i class="fas fa-mountain" style="font-size:36px;opacity:0.4;"></i>
-                        <span>{{ $trek->name }}</span>
+                    <div class="trek-img-wrap">
+                        <img src="{{ asset('storage/' . $trek->featured_image) }}" alt="{{ $trek->name }}"
+                            loading="lazy"
+                            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+                        <div class="tk-img-placeholder">
+                            <i class="fas fa-mountain" style="font-size:36px;opacity:0.4;"></i>
+                            <span>{{ $trek->name }}</span>
+                        </div>
                     </div>
                     <div class="trek-body">
                         <h3>{{ $trek->name }}</h3>
                         <div class="trek-meta">
                             <span><i class="far fa-calendar-alt"></i> {{ $trek->duration_days }} Days</span>
-                            <span><i class="fas fa-signal"></i> {{ $trek->difficulty }}</span>
+                            <span class="diff diff-{{ \Illuminate\Support\Str::slug($trek->difficulty) }}"><i
+                                    class="fas fa-signal"></i> {{ $trek->difficulty }}</span>
                         </div>
                         <div class="trek-footer">
                             <span class="trek-price">
@@ -1927,9 +2137,7 @@
     </section>
 
 
-    <!-- ══════════════════════════════════════════════
-                                             PACKAGES
-                                        ══════════════════════════════════════════════ -->
+    <!-- ══════════════ PACKAGES ══════════════ -->
     <section class="packages-section">
         <div class="section-header" data-aos="fade-up">
             <span class="section-tag">Travel Packages</span>
@@ -1943,12 +2151,16 @@
                 @php
                     $price = $package->price_usd_discounted ?? $package->price_usd;
                     $services = is_array($package->included) ? array_slice($package->included, 0, 4) : [];
+                    $discountPct =
+                        $package->price_usd_discounted && $package->price_usd > 0
+                            ? round((1 - $package->price_usd_discounted / $package->price_usd) * 100)
+                            : null;
                 @endphp
                 <div class="pkg-card" data-aos="fade-up" data-aos-delay="{{ $i * 80 }}">
                     <div class="pkg-image-wrap">
                         @if ($package->featured_image)
                             <img src="{{ asset('storage/' . $package->featured_image) }}" alt="{{ $package->name }}"
-                                class="pkg-image"
+                                class="pkg-image" loading="lazy"
                                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                         @endif
                         <div class="pk-img-placeholder"
@@ -1958,6 +2170,9 @@
                         </div>
                         @if ($package->is_featured)
                             <div class="featured-badge">⭐ Featured</div>
+                        @endif
+                        @if ($discountPct && $discountPct > 0)
+                            <div class="discount-badge">-{{ $discountPct }}%</div>
                         @endif
                     </div>
                     <div class="pkg-body">
@@ -2000,9 +2215,7 @@
     </section>
 
 
-    <!-- ══════════════════════════════════════════════
-                                             TESTIMONIALS
-                                        ══════════════════════════════════════════════ -->
+    <!-- ══════════════ TESTIMONIALS ══════════════ -->
     <section id="testimonials">
         <div class="section-header" data-aos="fade-up">
             <div class="section-tag">Reviews</div>
@@ -2014,7 +2227,7 @@
         </div>
 
         <div class="testimonials-inner" data-aos="fade-up" data-aos-delay="100">
-            <div class="testi-slider">
+            <div class="testi-slider" id="testiSlider">
                 <div class="testi-track" id="testiTrack">
                     @foreach ($testimonials as $testimonial)
                         <div class="testi-slide">
@@ -2022,11 +2235,11 @@
                                 <div class="quote-icon">"</div>
                                 <div class="testi-avatar">
                                     <img src="{{ $testimonial->client_photo_url }}"
-                                        alt="{{ $testimonial->client_name }}" class="testi-avatar-img">
+                                        alt="{{ $testimonial->client_name }}" class="testi-avatar-img" loading="lazy">
                                 </div>
                                 <div class="testi-name">{{ $testimonial->client_name }}</div>
                                 <div class="testi-loc">{{ $testimonial->client_country }}</div>
-                                <div class="testi-stars">
+                                <div class="testi-stars" aria-label="{{ $testimonial->rating }} out of 5 stars">
                                     @for ($i = 1; $i <= 5; $i++)
                                         <i class="fas fa-star {{ $i <= $testimonial->rating ? '' : 'empty' }}"></i>
                                     @endfor
@@ -2037,21 +2250,22 @@
                     @endforeach
                 </div>
             </div>
-            <div class="testi-arrows">
-                <button id="prevBtn" class="testi-arrow" aria-label="Previous"><i
-                        class="fas fa-chevron-left"></i></button>
-                <button id="nextBtn" class="testi-arrow" aria-label="Next"><i
-                        class="fas fa-chevron-right"></i></button>
+            <div class="testi-controls" id="testiControls">
+                <div class="testi-arrows">
+                    <button id="prevBtn" class="testi-arrow" aria-label="Previous"><i
+                            class="fas fa-chevron-left"></i></button>
+                    <button id="nextBtn" class="testi-arrow" aria-label="Next"><i
+                            class="fas fa-chevron-right"></i></button>
+                </div>
+                <div class="testi-dots" id="testiDots"></div>
             </div>
         </div>
     </section>
 
 
-    <!-- ══════════════════════════════════════════════
-                                             CONTACT CTA
-                                        ══════════════════════════════════════════════ -->
+    <!-- ══════════════ CONTACT CTA ══════════════ -->
     <section id="contact-cta">
-        <img class="cta-bg" src="{{ asset('images/landingimg.png') }}" alt="Nepal"
+        <img class="cta-bg" src="{{ asset('images/landingimg.png') }}" alt="Nepal" loading="lazy"
             onerror="this.style.display='none';" />
         <div class="cta-bg-placeholder"></div>
         <div class="cta-overlay"></div>
@@ -2076,7 +2290,8 @@
                             <div class="ci-icon"><i class="fas fa-phone-alt"></i></div>
                             <div class="ci-text">
                                 <span class="ci-label">Phone</span>
-                                <span class="ci-value">{{ setting('phone') }}</span>
+                                <a class="ci-value"
+                                    href="tel:{{ preg_replace('/[^\d+]/', '', setting('phone')) }}">{{ setting('phone') }}</a>
                             </div>
                         </li>
                     @endif
@@ -2085,7 +2300,8 @@
                             <div class="ci-icon"><i class="fab fa-whatsapp"></i></div>
                             <div class="ci-text">
                                 <span class="ci-label">WhatsApp</span>
-                                <span class="ci-value">{{ setting('whatsapp') }}</span>
+                                <a class="ci-value" target="_blank" rel="noopener"
+                                    href="https://wa.me/{{ preg_replace('/\D/', '', setting('whatsapp')) }}">{{ setting('whatsapp') }}</a>
                             </div>
                         </li>
                     @endif
@@ -2094,7 +2310,8 @@
                             <div class="ci-icon"><i class="fas fa-envelope"></i></div>
                             <div class="ci-text">
                                 <span class="ci-label">Email</span>
-                                <span class="ci-value">{{ setting('contact_email') }}</span>
+                                <a class="ci-value"
+                                    href="mailto:{{ setting('contact_email') }}">{{ setting('contact_email') }}</a>
                             </div>
                         </li>
                     @endif
@@ -2103,7 +2320,8 @@
                             <div class="ci-icon"><i class="fas fa-headset"></i></div>
                             <div class="ci-text">
                                 <span class="ci-label">Support</span>
-                                <span class="ci-value">{{ setting('support_email') }}</span>
+                                <a class="ci-value"
+                                    href="mailto:{{ setting('support_email') }}">{{ setting('support_email') }}</a>
                             </div>
                         </li>
                     @endif
@@ -2125,11 +2343,17 @@
 
                 <form id="contactForm" novalidate>
                     @csrf
+                    <div class="form-alert" id="formAlert" role="alert">
+                        <i class="fas fa-exclamation-circle" style="margin-top:2px"></i>
+                        <span id="formAlertText">Something went wrong. Please try again.</span>
+                    </div>
+
                     <div class="form-row">
                         <div class="form-group">
                             <label for="full_name">Full Name</label>
                             <div class="input-icon-wrap">
-                                <input type="text" id="full_name" name="full_name" placeholder="Your full name" />
+                                <input type="text" id="full_name" name="full_name" placeholder="Your full name"
+                                    autocomplete="name" />
                                 <i class="fas fa-user"></i>
                             </div>
                             <span class="error-msg" id="err_full_name">Please enter your name.</span>
@@ -2137,7 +2361,8 @@
                         <div class="form-group">
                             <label for="email">Email Address</label>
                             <div class="input-icon-wrap">
-                                <input type="email" id="email" name="email" placeholder="your@email.com" />
+                                <input type="email" id="email" name="email" placeholder="your@email.com"
+                                    autocomplete="email" />
                                 <i class="fas fa-envelope"></i>
                             </div>
                             <span class="error-msg" id="err_email">Please enter a valid email.</span>
@@ -2148,7 +2373,8 @@
                         <div class="form-group">
                             <label for="phone">Phone Number</label>
                             <div class="input-icon-wrap">
-                                <input type="tel" id="phone" name="phone" placeholder="+977 98XXXXXXXX" />
+                                <input type="tel" id="phone" name="phone" placeholder="+977 98XXXXXXXX"
+                                    autocomplete="tel" inputmode="tel" />
                                 <i class="fas fa-phone-alt"></i>
                             </div>
                             <span class="error-msg" id="err_phone">Please enter your phone number.</span>
@@ -2180,7 +2406,8 @@
                         <label for="message">Your Message</label>
                         <textarea id="message" name="message"
                             placeholder="Tell us about your travel plans, preferred dates, group size, or any questions..."></textarea>
-                        <span class="error-msg" id="err_message">Please enter your message.</span>
+                        <span class="error-msg" id="err_message">Please enter your message (at least 10
+                            characters).</span>
                     </div>
 
                     <button type="submit" class="btn-form-submit" id="submitBtn">
@@ -2202,29 +2429,132 @@
 
 @push('scripts')
     <script>
-        /* ── Testimonial slider ── */
         document.addEventListener('DOMContentLoaded', function() {
-            let current = 0;
-            const track = document.getElementById('testiTrack');
-            const slides = document.querySelectorAll('.testi-slide');
-            const total = slides.length;
 
-            if (!track || !total) return;
-
-            function goTo(n) {
-                current = (n + total) % total;
-                track.style.transform = `translateX(-${current * 100}%)`;
+            /* ── Hero: respect reduced motion, smooth scroll hint, video buttons don't jump to top ── */
+            const heroVideo = document.getElementById('heroBg');
+            if (heroVideo && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                heroVideo.removeAttribute('autoplay');
+                heroVideo.pause();
             }
 
-            document.getElementById('nextBtn')?.addEventListener('click', () => goTo(current + 1));
-            document.getElementById('prevBtn')?.addEventListener('click', () => goTo(current - 1));
-            setInterval(() => goTo(current + 1), 5500);
-            goTo(0);
+            const hint = document.getElementById('scrollHint');
+            const goDown = () => document.getElementById('why-us')?.scrollIntoView({
+                behavior: 'smooth'
+            });
+            hint?.addEventListener('click', goDown);
+            hint?.addEventListener('keydown', e => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    goDown();
+                }
+            });
 
-            /* ── GSAP counter for stats (if you add them) ── */
+            // Keep the "#" links from scrolling to the top (the layout's video modal still gets the click)
+            document.getElementById('openVideoBtn')?.addEventListener('click', e => e.preventDefault());
+            document.getElementById('openVideoBtn2')?.addEventListener('keydown', e => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    e.currentTarget.click();
+                }
+            });
+
+            /* ── Testimonial slider: arrows, dots, swipe, autoplay with pause ── */
+            (function() {
+                const track = document.getElementById('testiTrack');
+                const slider = document.getElementById('testiSlider');
+                const slides = document.querySelectorAll('.testi-slide');
+                const dotsWrap = document.getElementById('testiDots');
+                const controls = document.getElementById('testiControls');
+                const total = slides.length;
+                if (!track || !total) return;
+
+                if (total < 2) {
+                    controls && (controls.style.display = 'none');
+                    return;
+                }
+
+                let current = 0,
+                    timer = null,
+                    startX = 0,
+                    dx = 0,
+                    dragging = false;
+
+                slides.forEach((_, i) => {
+                    const b = document.createElement('button');
+                    b.className = 'testi-dot';
+                    b.type = 'button';
+                    b.setAttribute('aria-label', 'Go to review ' + (i + 1));
+                    b.addEventListener('click', () => {
+                        goTo(i);
+                        restart();
+                    });
+                    dotsWrap.appendChild(b);
+                });
+                const dots = dotsWrap.querySelectorAll('.testi-dot');
+
+                function goTo(n) {
+                    current = (n + total) % total;
+                    track.style.transform = `translateX(-${current * 100}%)`;
+                    dots.forEach((d, i) => d.classList.toggle('active', i === current));
+                }
+
+                function start() {
+                    stop();
+                    timer = setInterval(() => goTo(current + 1), 5500);
+                }
+
+                function stop() {
+                    if (timer) clearInterval(timer);
+                    timer = null;
+                }
+
+                function restart() {
+                    start();
+                }
+
+                document.getElementById('nextBtn')?.addEventListener('click', () => {
+                    goTo(current + 1);
+                    restart();
+                });
+                document.getElementById('prevBtn')?.addEventListener('click', () => {
+                    goTo(current - 1);
+                    restart();
+                });
+
+                slider.addEventListener('mouseenter', stop);
+                slider.addEventListener('mouseleave', start);
+                slider.addEventListener('focusin', stop);
+                slider.addEventListener('focusout', start);
+                document.addEventListener('visibilitychange', () => document.hidden ? stop() : start());
+
+                slider.addEventListener('touchstart', e => {
+                    dragging = true;
+                    startX = e.touches[0].clientX;
+                    dx = 0;
+                    stop();
+                }, {
+                    passive: true
+                });
+                slider.addEventListener('touchmove', e => {
+                    if (dragging) dx = e.touches[0].clientX - startX;
+                }, {
+                    passive: true
+                });
+                slider.addEventListener('touchend', () => {
+                    if (!dragging) return;
+                    dragging = false;
+                    if (Math.abs(dx) > 50) goTo(current + (dx < 0 ? 1 : -1));
+                    start();
+                });
+
+                goTo(0);
+                start();
+            })();
+
+            /* ── GSAP counters (hook kept as-is) ── */
             if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
                 gsap.registerPlugin(ScrollTrigger);
-                // counter animation hook — add elements with class .count-up and data-target
                 document.querySelectorAll('.count-up').forEach(el => {
                     const target = parseInt(el.dataset.target || '0');
                     gsap.fromTo(el, {
@@ -2246,11 +2576,13 @@
             }
         });
 
-        /* ── Contact form AJAX ── */
+        /* ── Contact form (same endpoint, same fields) ── */
         (function() {
             const form = document.getElementById('contactForm');
             const successBox = document.getElementById('formSuccess');
             const submitBtn = document.getElementById('submitBtn');
+            const alertBox = document.getElementById('formAlert');
+            const alertText = document.getElementById('formAlertText');
             if (!form) return;
 
             const fields = [{
@@ -2280,39 +2612,66 @@
                 },
             ];
 
+            function clearError(id, errId) {
+                document.getElementById(id)?.classList.remove('error');
+                document.getElementById(errId)?.classList.remove('show');
+            }
+
+            function showError(id, errId, msg) {
+                document.getElementById(id)?.classList.add('error');
+                const e = document.getElementById(errId);
+                if (e) {
+                    if (msg) e.textContent = msg;
+                    e.classList.add('show');
+                }
+            }
+
+            function showAlert(msg) {
+                alertText.textContent = msg || 'Something went wrong. Please try again.';
+                alertBox.classList.add('show');
+            }
+
+            function hideAlert() {
+                alertBox.classList.remove('show');
+            }
+
             fields.forEach(({
                 id,
                 errId
             }) => {
                 const el = document.getElementById(id);
-                if (!el) return;
-                el.addEventListener('input', () => {
-                    el.classList.remove('error');
-                    document.getElementById(errId)?.classList.remove('show');
+                el?.addEventListener('input', () => {
+                    clearError(id, errId);
+                    hideAlert();
                 });
             });
 
             form.addEventListener('submit', function(e) {
                 e.preventDefault();
+                hideAlert();
                 let valid = true;
+                let firstBad = null;
+
                 fields.forEach(({
                     id,
                     errId,
                     validate
                 }) => {
                     const el = document.getElementById(id);
-                    const err = document.getElementById(errId);
                     if (!el) return;
                     if (!validate(el.value)) {
-                        el.classList.add('error');
-                        err?.classList.add('show');
+                        showError(id, errId);
                         valid = false;
+                        firstBad = firstBad || el;
                     } else {
-                        el.classList.remove('error');
-                        err?.classList.remove('show');
+                        clearError(id, errId);
                     }
                 });
-                if (!valid) return;
+
+                if (!valid) {
+                    firstBad?.focus();
+                    return;
+                }
 
                 submitBtn.disabled = true;
                 submitBtn.innerHTML = '<i class="fas fa-circle-notch fa-spin"></i> Sending...';
@@ -2326,20 +2685,49 @@
                         },
                         body: new FormData(form)
                     })
-                    .then(r => r.json())
-                    .then(data => {
-                        if (data.success || data.status === 'success') showSuccess();
-                        else {
-                            resetBtn();
-                            alert(data.message || 'Something went wrong. Please try again.');
+                    .then(async r => {
+                        let data = null;
+                        try {
+                            data = await r.clone().json();
+                        } catch (_) {}
+
+                        // Validation errors from the server (Laravel 422)
+                        if (r.status === 422 && data && data.errors) {
+                            Object.keys(data.errors).forEach(name => {
+                                const f = fields.find(x => x.id === name);
+                                if (f) showError(f.id, f.errId, data.errors[name][0]);
+                            });
+                            showAlert(data.message || 'Please check the highlighted fields.');
+                            return resetBtn();
                         }
+
+                        if (!r.ok) {
+                            showAlert((data && data.message) ||
+                                'Something went wrong. Please try again.');
+                            return resetBtn();
+                        }
+
+                        // Success: JSON flag, or a normal (non-JSON) OK/redirect response
+                        if (!data || data.success || data.status === 'success') {
+                            return showSuccess();
+                        }
+
+                        showAlert(data.message || 'Something went wrong. Please try again.');
+                        resetBtn();
                     })
-                    .catch(() => showSuccess());
+                    .catch(() => {
+                        showAlert('Network problem — please check your connection and try again.');
+                        resetBtn();
+                    });
             });
 
             function showSuccess() {
                 form.style.display = 'none';
                 successBox.style.display = 'block';
+                successBox.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'center'
+                });
             }
 
             function resetBtn() {
